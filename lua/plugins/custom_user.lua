@@ -24,7 +24,7 @@ return {
           loaded_perl_provider = 0, -- 禁用 Perl 支持
           loaded_ruby_provider = 0, -- 禁用 Ruby 支持
           loaded_node_provider = node_provider, -- 根据条件设置 Node 支持
-          python3_host_prog = home_dir .. "/dotfiles/uv/.venv/bin/python3.12", -- 指定 Python 3 路径
+          python3_host_prog = "/home/ut003606@uos/dotfiles/uv/.venv/bin/python3.12", -- 指定 Python 3 路径
         },
 
         opt = {
@@ -40,13 +40,19 @@ return {
             callback = function()
               local ft = vim.bo.filetype
               if ft == "json" then
-                vim.keymap.set("n", "<Leader>lf", function()
-                  vim.cmd("%!jq .")
-                end, { buffer = true, desc = "Format JSON with jq" })
+                vim.keymap.set(
+                  "n",
+                  "<Leader>lf",
+                  function() vim.cmd "%!jq ." end,
+                  { buffer = true, desc = "Format JSON with jq" }
+                )
               else
-                vim.keymap.set("n", "<Leader>lf", function()
-                  vim.cmd("%!~/.local/share/nvim/mason/bin/biome format --stdin-file-path=dummy.jsonc")
-                end, { buffer = true, desc = "Format JSONC with biome" })
+                vim.keymap.set(
+                  "n",
+                  "<Leader>lf",
+                  function() vim.cmd "%!~/.local/share/nvim/mason/bin/biome format --stdin-file-path=dummy.jsonc" end,
+                  { buffer = true, desc = "Format JSONC with biome" }
+                )
               end
             end,
           },
@@ -58,9 +64,9 @@ return {
               if vim.b.autoformat ~= false then
                 local ft = vim.bo.filetype
                 if ft == "json" then
-                  vim.cmd("%!jq .")
+                  vim.cmd "%!jq ."
                 elseif ft == "jsonc" then
-                  vim.cmd("%!~/.local/share/nvim/mason/bin/biome format --stdin-file-path=dummy.jsonc")
+                  vim.cmd "%!~/.local/share/nvim/mason/bin/biome format --stdin-file-path=dummy.jsonc"
                 end
               end
             end,
@@ -75,7 +81,7 @@ return {
     opts = {
       formatting = {
         disabled = {
-          "jsonls",  -- 禁用 json-lsp 的格式化（json→jq, jsonc→biome）
+          "jsonls", -- 禁用 json-lsp 的格式化（json→jq, jsonc→biome）
           "null-ls", -- 禁用 none-ls 的格式化（不干扰 autocmd mapping）
         },
       },
