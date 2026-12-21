@@ -6,15 +6,6 @@ local node_provider = home_dir == "/root" and 0 or nil
 ---@type LazySpec
 return {
   {
-    "AstroNvim/AstroNvim",
-    opts = {
-      rocks = {
-        enabled = false, -- 禁用 luarocks 支持
-        hererocks = false, -- 同时禁用 hererocks 检测
-      },
-    },
-  },
-  {
     "AstroNvim/astrocore",
     ---@type AstroCoreOpts
     opts = {
