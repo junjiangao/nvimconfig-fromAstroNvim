@@ -15,6 +15,10 @@ require("lazy").setup({
   { import = "plugins" },
 } --[[@as LazySpec]], {
   -- Configure any other `lazy.nvim` configuration options here
+  rocks = {
+    enabled = false, -- 禁用 luarocks 支持
+    hererocks = false, -- 同时禁用 hererocks 检测
+  },
   install = { colorscheme = { "astrotheme", "habamax" } },
   ui = { backdrop = 100 },
   performance = {
